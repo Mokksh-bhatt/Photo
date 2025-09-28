@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Photo Gallery</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(to right, #ece9e6, #ffffff);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            background-color: #333;
+            color: #f4f4f4;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        main {
+            padding: 2rem 1rem;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border-radius: 12px;
+            filter: grayscale(100%);
+            transition: 
+                transform 0.3s ease-in-out,
+                filter 0.3s ease-in-out,
+                box-shadow 0.3s ease-in-out;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: 
+                opacity 0.3s ease-in-out,
+                transform 0.3s ease-in-out;
+        }
+
+        .gallery-item:hover .caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .site-footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            background-color: #333;
+            color: #f4f4f4;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+
+    <main>
+        <div class="gallery-container">
+           
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1473773508845-188df298d2d1?q=80&w=800&auto=format&fit=crop" alt="A dense forest path">
+                <div class="caption">Misty Forest</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?q=80&w=800&auto=format&fit=crop" alt="Snowy mountain peaks">
+                <div class="caption">Mountain Peaks</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1468581264429-2548ef9eb732?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A calm ocean wave">
+                <div class="caption">Calm Ocean</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1542401886-65d6c61db217?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sand dunes in a desert">
+                <div class="caption">Golden Desert</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1587491618720-c79922211e02?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="A cascading waterfall">
+                <div class="caption">Cascading Falls</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?q=80&w=800&auto=format&fit=crop" alt="A green valley">
+                <div class="caption">Lush Valley</div>
+            </div>
+             <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1476673160081-cf065607f449?q=80&w=800&auto=format&fit=crop" alt="A beach sunset">
+                <div class="caption">Beach Sunset</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=800&auto=format&fit=crop" alt="A still lake reflecting the sky">
+                <div class="caption">Reflective Lake</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1533613220915-609f661a6fe1?q=80&w=800&auto=format&fit=crop" alt="A deep canyon">
+                <div class="caption">Grand Canyon</div>
+            </div>
+             <div class="gallery-item">
+                <img src="https://plus.unsplash.com/premium_photo-1675756583711-ce312872227b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Aurora borealis in the night sky">
+                <div class="caption">Northern Lights</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?q=80&w=800&auto=format&fit=crop" alt="Fields of wheat">
+                <div class="caption">Wheat Fields</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1503040309319-516b4cf9320d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Wildflowers in a meadow">
+                <div class="caption">Wildflowers</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 Mokksh. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+
+
